@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add, edit, complete and filter your tasks. Saved in your browser.">
+  <title>To-Do List | Synent Internship Task 5</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23174c43'/><path d='M8 17l5 5 11-12' stroke='white' stroke-width='4' fill='none'/></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>To-Do List</h1>
+      <p id="summary" class="summary"></p>
+    </header>
+
+    <form id="add-form" novalidate>
+      <label for="new-task">New task</label>
+      <div class="add-row">
+        <input id="new-task" type="text" autocomplete="off" aria-describedby="add-error">
+        <button type="submit" class="primary">Add task</button>
+      </div>
+      <p id="add-error" class="error" role="alert"></p>
+    </form>
+
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" data-filter="all">All <span></span></button>
+      <button type="button" data-filter="pending">Pending <span></span></button>
+      <button type="button" data-filter="completed">Completed <span></span></button>
+    </div>
+
+    <p id="storage-warning" class="error" role="alert"></p>
+    <div id="lists"></div>
+
+    <div id="toast" class="toast" hidden>
+      <span>Task deleted.</span>
+      <button type="button" id="undo">Undo</button>
+    </div>
+    <p id="announcer" class="sr-only" aria-live="polite"></p>
+    <noscript><p>This app needs JavaScript. Turn it on and reload.</p></noscript>
+  </main>
+  <footer>Built by Majid for Synent Technologies, Web Development Internship Task 5</footer>
+  <script src="tasks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
